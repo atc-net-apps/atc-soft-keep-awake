@@ -39,6 +39,7 @@ public sealed class SingleInstance : IDisposable
 
         var namedMutex = new Mutex(initiallyOwned: false, name, out var createdNew);
         var activationEvent = new EventWaitHandle(initialState: false, EventResetMode.AutoReset, name + ".Activate");
+
         if (createdNew)
         {
             return new SingleInstance(namedMutex, activationEvent);

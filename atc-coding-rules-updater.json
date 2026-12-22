@@ -1,5 +1,5 @@
 ﻿{
-  "projectTarget": "DotNet10",
+  "projectTarget": "DotNet11",
   "useLatestMinorNugetVersion": true,
   "useTemporarySuppressions": false,
   "temporarySuppressionAsExcel": false,
@@ -15,5 +15,11 @@
         "test"
       ]
     }
-  }
+  },
+  "projectFrameworkMappings": [
+    {
+      "name": "AtcSoft.Keep.Awake.Tray.App",
+      "type": "WinForms"
+    }
+  ]
 }

@@ -5,7 +5,8 @@ namespace AtcSoft.Keep.Awake.Windows;
 /// </summary>
 public sealed class Win32SystemPower : ISystemPower
 {
-    // SetThreadExecutionState returns the previous state, or 0 when it fails.
+    /// <inheritdoc/>
+    /// <remarks>SetThreadExecutionState returns the previous state, or 0 when it fails.</remarks>
     public bool KeepAwake()
         => NativeMethods.SetThreadExecutionState(
             NativeMethods.EsContinuous | NativeMethods.EsSystemRequired | NativeMethods.EsDisplayRequired) != 0;

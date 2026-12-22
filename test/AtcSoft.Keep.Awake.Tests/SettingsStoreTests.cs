@@ -7,6 +7,7 @@ public sealed class SettingsStoreTests
     {
         // Arrange
         var folder = Directory.CreateTempSubdirectory("keep-awake-");
+
         try
         {
             var sut = new SettingsStore(Path.Combine(folder.FullName, "settings.json"));
@@ -28,6 +29,7 @@ public sealed class SettingsStoreTests
     {
         // Arrange
         var folder = Directory.CreateTempSubdirectory("keep-awake-");
+
         try
         {
             var path = Path.Combine(folder.FullName, "settings.json");
@@ -53,6 +55,7 @@ public sealed class SettingsStoreTests
     {
         // Arrange
         var folder = Directory.CreateTempSubdirectory("keep-awake-");
+
         try
         {
             var path = Path.Combine(folder.FullName, "settings.json");
@@ -76,6 +79,7 @@ public sealed class SettingsStoreTests
     {
         // Arrange
         var folder = Directory.CreateTempSubdirectory("keep-awake-");
+
         try
         {
             var sut = new SettingsStore(Path.Combine(folder.FullName, "settings.json"));
@@ -98,6 +102,7 @@ public sealed class SettingsStoreTests
     {
         // Arrange
         var folder = Directory.CreateTempSubdirectory("keep-awake-");
+
         try
         {
             var path = Path.Combine(folder.FullName, "nested", "settings.json");
