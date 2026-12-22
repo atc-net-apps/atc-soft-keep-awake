@@ -1,0 +1,86 @@
+name: "Build and test"
+
+on:
+  push:
+    branches:
+      - main
+    tags-ignore:
+      - '**'
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels the run it replaces
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_VERSION: '10.0.x'
+  CONFIGURATION: Release
+
+jobs:
+  build-and-test:
+    name: Build and test
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: 🛒 Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: ⚙️ Setup .NET
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: 🔁 Restore packages
+        run: dotnet restore AtcSoft.Keep.Awake.slnx
+
+      - name: 🛠️ Build solution
+        run: dotnet build AtcSoft.Keep.Awake.slnx -c ${{ env.CONFIGURATION }} --no-restore
+
+      # The Interactive tests send real mouse input, which needs an unlocked desktop that a hosted runner doesn't have
+      - name: 🧪 Run tests with code coverage
+        run: dotnet test --solution AtcSoft.Keep.Awake.slnx -c ${{ env.CONFIGURATION }} --no-build --filter-not-trait "Category=Interactive" --coverage --coverage-output-format cobertura
+
+      - name: 📤 Upload coverage reports as workflow artifacts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-cobertura
+          path: '**/TestResults/**/*.cobertura.xml'
+          if-no-files-found: warn
+          retention-days: 14
+
+  # The same steps as the release, so a broken installer is found in the pull request, not by the release
+  installer:
+    name: Build MSI
+    runs-on: windows-latest
+    needs: build-and-test
+    timeout-minutes: 20
+    steps:
+      - name: 🛒 Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: ⚙️ Setup .NET
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      # Self-contained, so a test PC needs no .NET runtime
+      - name: 📦 Publish the app
+        run: dotnet publish src/AtcSoft.Keep.Awake.Tray.App/AtcSoft.Keep.Awake.Tray.App.csproj --configuration ${{ env.CONFIGURATION }} --runtime win-x64 --self-contained true --output ./publish
+
+      - name: 🛠️ Build the installer
+        run: dotnet build setup/AtcSoft.Keep.Awake.Installer/AtcSoft.Keep.Awake.Installer.wixproj --configuration ${{ env.CONFIGURATION }} -p:PublishDir=${{ github.workspace }}/publish
+
+      - name: ⬆️ Upload the MSI
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: msi-installer
+          path: setup/AtcSoft.Keep.Awake.Installer/bin/${{ env.CONFIGURATION }}/*.msi
+          if-no-files-found: error
+          retention-days: 5
