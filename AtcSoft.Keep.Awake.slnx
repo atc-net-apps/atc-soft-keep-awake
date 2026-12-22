@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="global.json" />
+    <File Path="nuget.config" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/AtcSoft.Keep.Awake/AtcSoft.Keep.Awake.csproj" />
+    <Project Path="src/AtcSoft.Keep.Awake.Windows/AtcSoft.Keep.Awake.Windows.csproj" />
+    <Project Path="src/AtcSoft.Keep.Awake.Tray.App/AtcSoft.Keep.Awake.Tray.App.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/AtcSoft.Keep.Awake.Tests/AtcSoft.Keep.Awake.Tests.csproj" />
+    <Project Path="test/AtcSoft.Keep.Awake.Windows.Tests/AtcSoft.Keep.Awake.Windows.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Fragment>
+    <!-- The published files are harvested by HarvestDirectory in the wixproj (HarvestedComponents). -->
+
+    <!-- Start menu shortcut -->
+    <Component Id="ApplicationShortcut" Guid="23DE2B32-EA53-4437-9D8F-C03856CADBD2" Directory="ApplicationProgramsFolder">
+      <Shortcut Id="ApplicationStartMenuShortcut"
+                Name="AtcSoft Keep Awake"
+                Description="Keeps the PC awake and unlocked while agents run"
+                Target="[INSTALLFOLDER]AtcSoft.Keep.Awake.Tray.App.exe"
+                WorkingDirectory="INSTALLFOLDER"
+                Icon="KeepAwakeIcon" />
+      <RemoveFolder Id="CleanUpShortCut" Directory="ApplicationProgramsFolder" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\AtcSoft\KeepAwake" Name="installed" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <!-- Desktop shortcut -->
+    <Component Id="DesktopShortcut" Guid="C2E93C8A-6EE1-4CC2-A164-4482177D27FD" Directory="DesktopFolder">
+      <Shortcut Id="DesktopShortcutLink"
+                Name="AtcSoft Keep Awake"
+                Description="Keeps the PC awake and unlocked while agents run"
+                Target="[INSTALLFOLDER]AtcSoft.Keep.Awake.Tray.App.exe"
+                WorkingDirectory="INSTALLFOLDER"
+                Icon="KeepAwakeIcon" />
+      <RegistryValue Root="HKCU" Key="Software\AtcSoft\KeepAwake" Name="desktopshortcut" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+  </Fragment>
+</Wix>
