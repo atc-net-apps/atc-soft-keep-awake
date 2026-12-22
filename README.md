@@ -2,7 +2,7 @@
 
 [![Build and test](https://img.shields.io/github/actions/workflow/status/atc-net-apps/atc-soft-keep-awake/build.yml?branch=main&label=build&logo=github&style=for-the-badge)](https://github.com/atc-net-apps/atc-soft-keep-awake/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](LICENSE)
-[![.NET 10](https://img.shields.io/badge/.NET-10-512BD4.svg?logo=dotnet&style=for-the-badge)](https://dotnet.microsoft.com/)
+[![.NET 11](https://img.shields.io/badge/.NET-11-512BD4.svg?logo=dotnet&style=for-the-badge)](https://dotnet.microsoft.com/)
 ![Windows](https://img.shields.io/badge/platform-Windows-0078D4.svg?style=for-the-badge)
 
 AtcSoft Keep Awake (`AtcSoft.Keep.Awake`) is a small Windows tray app. While it is on, your PC does not
@@ -136,7 +136,7 @@ The MSI version comes from `ProductVersion` in `setup/Directory.Build.props`.
 
 | Path | What it is |
 |------|------------|
-| `src/AtcSoft.Keep.Awake` | Core logic: on/off, At Home / At Office, work hours, settings (`net10.0`) |
+| `src/AtcSoft.Keep.Awake` | Core logic: on/off, At Home / At Office, work hours, settings (`net11.0`) |
 | `src/AtcSoft.Keep.Awake.Windows` | Win32 calls: keep-awake request, idle time, zero-distance mouse move |
 | `src/AtcSoft.Keep.Awake.Tray.App` | The WinForms tray app |
 | `test/AtcSoft.Keep.Awake.Tests` | Unit tests for the core logic |
